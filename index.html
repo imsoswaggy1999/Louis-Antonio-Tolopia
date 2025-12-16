@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Louis Antonio Tolopia | Davao Educational Tour Portfolio</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #4fa3f7;
+  --primary-dark: #2f80ed;
+  --accent: #a0c4ff;
+  --text-dark: #333;
+  --text-light: #555;
+  --bg: #f9fafc;
+  --white: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-dark);
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: var(--white);
+  text-align: center;
+  padding: 80px 20px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+header p {
+  margin-top: 10px;
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* NAVBAR */
+nav {
+  position: sticky;
+  top: 0;
+  background-color: var(--white);
+  box-shadow: 0 2px 10px var(--shadow);
+  z-index: 1000;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 16px;
+  margin: 0;
+}
+
+nav a {
+  color: var(--text-dark);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: var(--primary-dark);
+}
+
+/* SECTIONS */
+section {
+  max-width: 1100px;
+  margin: 80px auto;
+  padding: 0 20px;
+}
+
+h2 {
+  font-size: 28px;
+  color: var(--primary-dark);
+  border-left: 5px solid var(--primary);
+  padding-left: 10px;
+  margin-bottom: 30px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background-color: var(--white);
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 6px 14px var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px var(--shadow);
+}
+
+/* DESTINATION SECTIONS */
+.destination {
+  background-color: var(--white);
+  border-radius: 18px;
+  box-shadow: 0 10px 24px var(--shadow);
+  margin-top: 80px;
+  overflow: hidden;
+}
+
+.destination-hero {
+  height: 320px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.destination-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0.2));
+}
+
+.destination-title {
+  position: absolute;
+  bottom: 30px;
+  left: 40px;
+  color: white;
+}
+
+.destination-title h3 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.destination-content {
+  padding: 40px 50px;
+}
+
+.subsection h4 {
+  color: var(--primary-dark);
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.takeaways-box {
+  background-color: #f0f7ff;
+  border-left: 6px solid var(--primary);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+/* GALLERY */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 14px var(--shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.gallery img:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+}
+
+/* Lightbox modal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.75);
+  z-index: 2000;
+  padding: 24px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-content {
+  max-width: 1100px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  text-align: center;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  background: rgba(255,255,255,0.9);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-weight: 700;
+  color: #333;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+/* LOGOS */
+.logo-box {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.logo-box img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 8px 16px var(--shadow);
+}
+
+/* FOOTER */
+footer {
+  background-color: var(--primary-dark);
+  color: white;
+  text-align: center;
+  padding: 30px;
+  margin-top: 100px;
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Davao Educational Tour Portfolio</h1>
+  <p>November 14, 2025</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#info">Student Info</a></li>
+    <li><a href="#organizer">Tour Organizer</a></li>
+    <li><a href="#pldt">PLDT & Vitro</a></li>
+    <li><a href="#vikings">Viking's</a></li>
+    <li><a href="#jairosoft">Jairosoft</a></li>
+    <li><a href="#davao911">Davao 911</a></li>
+  </ul>
+</nav>
+
+<section id="info">
+  <h2>Student Information</h2>
+  <div class="info-grid">
+    <div class="card"><strong>Name</strong><br>Louis Antonio Tolopia</div>
+    <div class="card"><strong>Course</strong><br>BS Information Technology</div>
+    <div class="card"><strong>Institution</strong><br>Holy Cross of Davao College</div>
+  </div>
+</section>
+
+<section id="school">
+  <h2>Academic Institution</h2>
+  <p>
+    Holy Cross of Davao College is a respected institution dedicated to academic excellence and holistic education. 
+    As an IT student, participating in the educational tour allowed me to witness the real-world applications of 
+    technology and innovation, bridging classroom knowledge with actual industry practices.
+  </p>
+  <div class="logo-box">
+    <img src="images/HCDC.jpg" alt="Holy Cross of Davao College">
+  </div>
+</section>
+
+<section id="organizer">
+  <h2>Tour Organizer</h2>
+  <p>
+    The tour was organized by <strong>World of Adventures Travel and Tours</strong>, ensuring a smooth, educational, and 
+    enjoyable experience throughout the trip. Their coordination helped maximize learning while maintaining safety 
+    and comfort for all participants.
+  </p>
+  <div class="logo-box">
+    <img src="images/world.jpg" alt="World of Adventures Travel and Tours">
+  </div>
+</section>
+
+<section>
+  <h2>Tour Destinations</h2>
+
+  <!-- PLDT -->
+  <div class="destination" id="pldt">
+    <div class="destination-hero" style="background-image:url('images/PLDTVITRO.jpg')">
+      <div class="destination-title"><h3>PLDT Innolab & Vitro Data Center</h3></div>
+    </div>
+    <div class="destination-content">
+      <div class="subsection">
+        <h4>Details</h4>
+        <p>
+          The visit to PLDT Innolab and Vitro Data Center introduced us to the backbone of 
+          telecommunications infrastructure and enterprise-level network management.
+        </p>
+      </div>
+      <div class="subsection">
+        <h4>Takeaways</h4>
+        <div class="takeaways-box">
+          <ul>
+            <li>Learned about data redundancy and failover mechanisms.</li>
+            <li>Discovered the role of 24/7 monitoring systems in uptime reliability.</li>
+            <li>Understood how PLDT innovates through R&D and digital transformation.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Gallery for PLDT -->
+      <div class="subsection">
+        <h4>Gallery</h4>
+        <div class="gallery">
+          <img src="images/pldc.jpg" alt="PLDT photo 1" data-full="images/pldc.jpg">
+          <img src="images/pldt.jpg" alt="PLDT photo 2" data-full="images/pldt.jpg">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vikings -->
+  <div class="destination" id="vikings">
+    <div class="destination-hero" style="background-image:url('images/vikings.jpg')">
+      <div class="destination-title"><h3>Viking’s SM Lanang</h3></div>
+    </div>
+    <div class="destination-content">
+      <div class="subsection">
+        <h4>Details</h4>
+        <p>
+          Our lunch break at Viking’s SM Lanang provided time to relax and bond after the morning sessions. 
+          It was a time to build teamwork and reflect on our learnings in a casual, enjoyable setting.
+        </p>
+      </div>
+
+  
+
+  <!-- Jairosoft -->
+  <div class="destination" id="jairosoft">
+    <div class="destination-hero" style="background-image:url('images/jsoft.jpg')">
+      <div class="destination-title"><h3>Jairosoft Inc.</h3></div>
+    </div>
+    <div class="destination-content">
+      <div class="subsection">
+        <h4>Details</h4>
+        <p>
+          At Jairosoft, we observed professional software development teams applying Agile and Scrum methodologies. 
+          We learned how collaboration, automation, and innovation drive their global success.
+        </p>
+      </div>
+      <div class="subsection">
+        <h4>Takeaways</h4>
+        <div class="takeaways-box">
+          <ul>
+            <li>Observed real-world Agile workflow and team collaboration.</li>
+            <li>Learned about software architecture and continuous deployment pipelines.</li>
+            <li>Gained insight into IT career paths and project management practices.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Gallery for Jairosoft -->
+      <div class="subsection">
+        <h4>Gallery</h4>
+        <div class="gallery">
+          <img src="images/jj.jpg" alt="Jairosoft photo 1" data-full="images/jj.jpg">
+          <img src="images/jairoz.jpg" alt="Jairosoft photo 2" data-full="images/jairoz.jpg">
+          <img src="images/pc.jpg" alt="Jairosoft photo 3" data-full="images/pc.jpg">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Davao City 911 -->
+  <div class="destination" id="davao911">
+    <div class="destination-hero" style="background-image:url('images/911.jpg')">
+      <div class="destination-title"><h3>Davao City Central 911</h3></div>
+    </div>
+    <div class="destination-content">
+      <div class="subsection">
+        <h4>Details</h4>
+        <p>
+          Davao City Central 911 is the Philippines’ first fully integrated emergency response center, 
+          showcasing advanced technologies in communication, GPS tracking, and rapid dispatch systems. 
+          During the visit, we learned how real-time data and information systems enhance coordination among 
+          emergency departments for faster and more effective responses.
+        </p>
+      </div>
+      <div class="subsection">
+        <h4>Takeaways</h4>
+        <div class="takeaways-box">
+          <ul>
+            <li>Discovered how technology powers emergency management systems.</li>
+            <li>Learned about the integration of communication, mapping, and data analytics for crisis response.</li>
+            <li>Understood how Davao City sets the standard for digitalized public safety services in the country.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Gallery for Davao 911 -->
+      <div class="subsection">
+        <h4>Gallery</h4>
+        <div class="gallery">
+          <img src="images/pic1911.jpg" alt="Davao 911 photo 1" data-full="images/pic1911.jpg">
+          <img src="images/pic2911.jpg" alt="Davao 911 photo 2" data-full="images/pic2911.jpg">
+          <img src="images/pic3911.jpg" alt="Davao 911 photo 3" data-full="images/pic3911.jpg">
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  © 2025 Louis Antonio Tolopia | Davao Educational Tour Portfolio
+</footer>
+
+<!-- Lightbox modal -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+  <div class="lightbox-content" id="lightboxContent">
+    <img src="" alt="" id="lightboxImage">
+  </div>
+</div>
+
+<script>
+(function() {
+  const galleryImages = document.querySelectorAll('.gallery img');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImage = document.getElementById('lightboxImage');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  function openLightbox(src, alt) {
+    lightboxImage.src = src;
+    lightboxImage.alt = alt || '';
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    lightboxImage.src = '';
+    document.body.style.overflow = '';
+  }
+
+  galleryImages.forEach(img => {
+    img.addEventListener('click', () => {
+      const full = img.getAttribute('data-full') || img.src;
+      openLightbox(full, img.alt);
+    });
+  });
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  });
+})();
+</script>
+
+</body>
+</html>
